@@ -1,0 +1,118 @@
+{
+  "_meta": {
+    "models": {
+      "users": "Each user represents a person who can access applications within your platform. Users can belong to multiple tenants with different roles in each.",
+      "tenantMemberships": "A membership links a user to a tenant and defines their role within that tenant."
+    },
+    "relationships": [
+      "Each User can have multiple Tenant Memberships (multi-tenant access)",
+      "Each Tenant Membership specifies the role the user has within that tenant"
+    ]
+  },
+  "users": [
+    {
+      "id": "user-001",
+      "name": "Sarah Chen",
+      "email": "sarah.chen@meridianholdings.com",
+      "status": "active",
+      "lastLogin": "2024-01-18T14:32:00Z",
+      "createdAt": "2023-01-15",
+      "tenantMemberships": [
+        { "tenantId": "tenant-001", "tenantName": "Meridian Holdings", "role": "Admin" },
+        { "tenantId": "tenant-002", "tenantName": "Meridian Tech Solutions", "role": "Admin" },
+        { "tenantId": "tenant-003", "tenantName": "Meridian Healthcare", "role": "Viewer" }
+      ]
+    },
+    {
+      "id": "user-002",
+      "name": "Marcus Webb",
+      "email": "m.webb@meridiantech.com",
+      "status": "active",
+      "lastLogin": "2024-01-19T09:15:00Z",
+      "createdAt": "2023-02-20",
+      "tenantMemberships": [
+        { "tenantId": "tenant-002", "tenantName": "Meridian Tech Solutions", "role": "Admin" }
+      ]
+    },
+    {
+      "id": "user-003",
+      "name": "Erik Lindqvist",
+      "email": "erik@northwindtraders.com",
+      "status": "active",
+      "lastLogin": "2024-01-17T16:45:00Z",
+      "createdAt": "2023-04-05",
+      "tenantMemberships": [
+        { "tenantId": "tenant-004", "tenantName": "Northwind Traders", "role": "Admin" },
+        { "tenantId": "tenant-005", "tenantName": "Northwind Europe", "role": "Manager" }
+      ]
+    },
+    {
+      "id": "user-004",
+      "name": "Priya Sharma",
+      "email": "p.sharma@meridianhc.com",
+      "status": "suspended",
+      "lastLogin": "2024-01-02T11:20:00Z",
+      "createdAt": "2023-03-10",
+      "tenantMemberships": [
+        { "tenantId": "tenant-003", "tenantName": "Meridian Healthcare", "role": "Admin" }
+      ]
+    },
+    {
+      "id": "user-005",
+      "name": "James Morrison",
+      "email": "j.morrison@meridianholdings.com",
+      "status": "active",
+      "lastLogin": "2024-01-19T08:00:00Z",
+      "createdAt": "2023-01-20",
+      "tenantMemberships": [
+        { "tenantId": "tenant-001", "tenantName": "Meridian Holdings", "role": "Manager" }
+      ]
+    },
+    {
+      "id": "user-006",
+      "name": "Anna Müller",
+      "email": "a.muller@northwind-eu.com",
+      "status": "pending",
+      "lastLogin": null,
+      "createdAt": "2024-01-15",
+      "tenantMemberships": [
+        { "tenantId": "tenant-005", "tenantName": "Northwind Europe", "role": "Admin" }
+      ]
+    },
+    {
+      "id": "user-007",
+      "name": "Michael Torres",
+      "email": "mtorres@cascadefs.com",
+      "status": "active",
+      "lastLogin": "2024-01-18T17:30:00Z",
+      "createdAt": "2023-05-22",
+      "tenantMemberships": [
+        { "tenantId": "tenant-007", "tenantName": "Cascade Financial Services", "role": "Admin" }
+      ]
+    },
+    {
+      "id": "user-008",
+      "name": "Kenji Tanaka",
+      "email": "k.tanaka@northwind-apac.com",
+      "status": "pending",
+      "lastLogin": null,
+      "createdAt": "2024-01-10",
+      "tenantMemberships": []
+    }
+  ],
+  "availableTenants": [
+    { "id": "tenant-001", "name": "Meridian Holdings" },
+    { "id": "tenant-002", "name": "Meridian Tech Solutions" },
+    { "id": "tenant-003", "name": "Meridian Healthcare" },
+    { "id": "tenant-004", "name": "Northwind Traders" },
+    { "id": "tenant-005", "name": "Northwind Europe" },
+    { "id": "tenant-006", "name": "Northwind Asia Pacific" },
+    { "id": "tenant-007", "name": "Cascade Financial Services" },
+    { "id": "tenant-008", "name": "Lumina Design Co" }
+  ],
+  "availableRoles": [
+    { "id": "role-admin", "name": "Admin", "description": "Full access to all features and settings" },
+    { "id": "role-manager", "name": "Manager", "description": "Can manage content and users, but not settings" },
+    { "id": "role-viewer", "name": "Viewer", "description": "Read-only access to view content" }
+  ]
+}

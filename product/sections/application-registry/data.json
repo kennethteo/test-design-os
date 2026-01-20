@@ -1,0 +1,156 @@
+{
+  "_meta": {
+    "models": {
+      "applications": "Each application represents a SaaS product registered in the platform that tenants can access and use.",
+      "tenants": "Tenants are business entities that have been granted access to specific applications.",
+      "healthChecks": "Health checks are automated monitoring results showing whether an application is up and responding correctly.",
+      "configSettings": "Configuration settings include environment variables and feature flags that control application behavior.",
+      "auditEvents": "Audit events track all changes made to an application, including who made them and when.",
+      "usageMetrics": "Usage metrics show daily statistics like request counts and active users for trend visualization."
+    },
+    "relationships": [
+      "Each Application can be accessed by multiple Tenants",
+      "Each Application has multiple HealthChecks over time",
+      "Each Application has multiple ConfigSettings (env vars and feature flags)",
+      "Each Application has an AuditEvent history tracking all changes",
+      "Each Application has UsageMetrics for analytics and trend charts"
+    ]
+  },
+  "applications": [
+    {
+      "id": "app-001",
+      "name": "Customer Portal",
+      "description": "Self-service portal for customers to manage their accounts, view invoices, and submit support tickets. Integrated with Zendesk and Stripe.",
+      "url": "https://portal.techdev.io",
+      "healthEndpoint": "https://portal.techdev.io/health",
+      "status": "active",
+      "healthStatus": "healthy",
+      "lastHealthCheck": "2024-01-15T10:30:00Z",
+      "responseTimeMs": 142,
+      "createdAt": "2023-06-12T09:00:00Z",
+      "updatedAt": "2024-01-10T14:22:00Z",
+      "tenantIds": ["tenant-001", "tenant-002", "tenant-003"],
+      "tags": ["customer-facing", "production", "critical"]
+    },
+    {
+      "id": "app-002",
+      "name": "Analytics Dashboard",
+      "description": "Internal analytics platform for tracking KPIs, user behavior, and business metrics across all products.",
+      "url": "https://analytics.techdev.io",
+      "healthEndpoint": "https://analytics.techdev.io/api/health",
+      "status": "active",
+      "healthStatus": "degraded",
+      "lastHealthCheck": "2024-01-15T10:28:00Z",
+      "responseTimeMs": 892,
+      "createdAt": "2023-03-20T11:00:00Z",
+      "updatedAt": "2024-01-14T16:45:00Z",
+      "tenantIds": ["tenant-001", "tenant-004"],
+      "tags": ["internal", "analytics"]
+    },
+    {
+      "id": "app-003",
+      "name": "Inventory Manager",
+      "description": "Warehouse and inventory management system with barcode scanning, stock alerts, and supplier integration.",
+      "url": "https://inventory.techdev.io",
+      "healthEndpoint": "https://inventory.techdev.io/health",
+      "status": "active",
+      "healthStatus": "healthy",
+      "lastHealthCheck": "2024-01-15T10:29:00Z",
+      "responseTimeMs": 98,
+      "createdAt": "2022-11-05T08:30:00Z",
+      "updatedAt": "2024-01-08T09:15:00Z",
+      "tenantIds": ["tenant-002", "tenant-005", "tenant-006"],
+      "tags": ["operations", "production"]
+    },
+    {
+      "id": "app-004",
+      "name": "HR Portal",
+      "description": "Employee self-service for time-off requests, payroll information, and benefits enrollment.",
+      "url": "https://hr.techdev.io",
+      "healthEndpoint": "https://hr.techdev.io/api/status",
+      "status": "maintenance",
+      "healthStatus": "down",
+      "lastHealthCheck": "2024-01-15T10:25:00Z",
+      "responseTimeMs": null,
+      "createdAt": "2023-01-18T10:00:00Z",
+      "updatedAt": "2024-01-15T08:00:00Z",
+      "tenantIds": ["tenant-001"],
+      "tags": ["internal", "hr"]
+    },
+    {
+      "id": "app-005",
+      "name": "Legacy CRM",
+      "description": "Original customer relationship management system. Scheduled for retirement Q2 2024. Data migration to new CRM in progress.",
+      "url": "https://crm-legacy.techdev.io",
+      "healthEndpoint": "https://crm-legacy.techdev.io/ping",
+      "status": "deprecated",
+      "healthStatus": "healthy",
+      "lastHealthCheck": "2024-01-15T10:30:00Z",
+      "responseTimeMs": 234,
+      "createdAt": "2019-08-22T14:00:00Z",
+      "updatedAt": "2023-12-01T11:30:00Z",
+      "tenantIds": ["tenant-001", "tenant-002"],
+      "tags": ["legacy", "migration"]
+    },
+    {
+      "id": "app-006",
+      "name": "API Gateway",
+      "description": "Centralized API management layer handling authentication, rate limiting, and request routing for all microservices.",
+      "url": "https://api.techdev.io",
+      "healthEndpoint": "https://api.techdev.io/health",
+      "status": "active",
+      "healthStatus": "healthy",
+      "lastHealthCheck": "2024-01-15T10:30:00Z",
+      "responseTimeMs": 45,
+      "createdAt": "2022-05-10T09:00:00Z",
+      "updatedAt": "2024-01-12T17:20:00Z",
+      "tenantIds": [],
+      "tags": ["infrastructure", "critical"]
+    }
+  ],
+  "tenants": [
+    { "id": "tenant-001", "name": "Acme Corporation" },
+    { "id": "tenant-002", "name": "Global Logistics Inc" },
+    { "id": "tenant-003", "name": "Riverside Healthcare" },
+    { "id": "tenant-004", "name": "Summit Financial" },
+    { "id": "tenant-005", "name": "Pacific Retail Group" },
+    { "id": "tenant-006", "name": "Northern Manufacturing" }
+  ],
+  "healthChecks": [
+    { "id": "hc-001", "applicationId": "app-001", "status": "healthy", "responseTimeMs": 142, "checkedAt": "2024-01-15T10:30:00Z" },
+    { "id": "hc-002", "applicationId": "app-001", "status": "healthy", "responseTimeMs": 138, "checkedAt": "2024-01-15T10:25:00Z" },
+    { "id": "hc-003", "applicationId": "app-001", "status": "healthy", "responseTimeMs": 156, "checkedAt": "2024-01-15T10:20:00Z" },
+    { "id": "hc-004", "applicationId": "app-002", "status": "degraded", "responseTimeMs": 892, "checkedAt": "2024-01-15T10:28:00Z" },
+    { "id": "hc-005", "applicationId": "app-002", "status": "degraded", "responseTimeMs": 1024, "checkedAt": "2024-01-15T10:23:00Z" },
+    { "id": "hc-006", "applicationId": "app-004", "status": "down", "responseTimeMs": null, "checkedAt": "2024-01-15T10:25:00Z", "errorMessage": "Connection refused" }
+  ],
+  "configSettings": [
+    { "id": "cfg-001", "applicationId": "app-001", "key": "STRIPE_API_KEY", "value": "sk_live_••••••••", "type": "env", "isSecret": true },
+    { "id": "cfg-002", "applicationId": "app-001", "key": "ZENDESK_SUBDOMAIN", "value": "techdev", "type": "env", "isSecret": false },
+    { "id": "cfg-003", "applicationId": "app-001", "key": "enable_dark_mode", "value": "true", "type": "feature_flag", "isSecret": false },
+    { "id": "cfg-004", "applicationId": "app-001", "key": "enable_chat_support", "value": "false", "type": "feature_flag", "isSecret": false },
+    { "id": "cfg-005", "applicationId": "app-002", "key": "DATABASE_URL", "value": "postgres://••••••••", "type": "env", "isSecret": true },
+    { "id": "cfg-006", "applicationId": "app-002", "key": "enable_export_pdf", "value": "true", "type": "feature_flag", "isSecret": false },
+    { "id": "cfg-007", "applicationId": "app-003", "key": "WAREHOUSE_API_KEY", "value": "wh_••••••••", "type": "env", "isSecret": true },
+    { "id": "cfg-008", "applicationId": "app-006", "key": "RATE_LIMIT_PER_MINUTE", "value": "1000", "type": "env", "isSecret": false }
+  ],
+  "auditEvents": [
+    { "id": "audit-001", "applicationId": "app-001", "action": "config_updated", "description": "Updated feature flag 'enable_dark_mode' to true", "performedBy": "sarah.chen@techdev.io", "performedAt": "2024-01-10T14:22:00Z" },
+    { "id": "audit-002", "applicationId": "app-001", "action": "tenant_added", "description": "Added tenant 'Riverside Healthcare' to application", "performedBy": "admin@techdev.io", "performedAt": "2024-01-08T11:00:00Z" },
+    { "id": "audit-003", "applicationId": "app-002", "action": "config_updated", "description": "Rotated DATABASE_URL credentials", "performedBy": "devops@techdev.io", "performedAt": "2024-01-14T16:45:00Z" },
+    { "id": "audit-004", "applicationId": "app-004", "action": "status_changed", "description": "Status changed from 'active' to 'maintenance'", "performedBy": "admin@techdev.io", "performedAt": "2024-01-15T08:00:00Z" },
+    { "id": "audit-005", "applicationId": "app-005", "action": "status_changed", "description": "Status changed from 'active' to 'deprecated'", "performedBy": "admin@techdev.io", "performedAt": "2023-12-01T11:30:00Z" },
+    { "id": "audit-006", "applicationId": "app-006", "action": "created", "description": "Application registered in the platform", "performedBy": "admin@techdev.io", "performedAt": "2022-05-10T09:00:00Z" }
+  ],
+  "usageMetrics": [
+    { "applicationId": "app-001", "date": "2024-01-14", "requests": 45230, "activeUsers": 892, "errorRate": 0.2 },
+    { "applicationId": "app-001", "date": "2024-01-13", "requests": 42100, "activeUsers": 856, "errorRate": 0.1 },
+    { "applicationId": "app-001", "date": "2024-01-12", "requests": 38920, "activeUsers": 801, "errorRate": 0.3 },
+    { "applicationId": "app-001", "date": "2024-01-11", "requests": 41500, "activeUsers": 834, "errorRate": 0.2 },
+    { "applicationId": "app-001", "date": "2024-01-10", "requests": 43200, "activeUsers": 867, "errorRate": 0.1 },
+    { "applicationId": "app-002", "date": "2024-01-14", "requests": 12400, "activeUsers": 124, "errorRate": 2.1 },
+    { "applicationId": "app-002", "date": "2024-01-13", "requests": 11800, "activeUsers": 118, "errorRate": 1.8 },
+    { "applicationId": "app-003", "date": "2024-01-14", "requests": 28900, "activeUsers": 342, "errorRate": 0.05 },
+    { "applicationId": "app-006", "date": "2024-01-14", "requests": 892000, "activeUsers": 0, "errorRate": 0.01 }
+  ]
+}

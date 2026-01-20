@@ -1,0 +1,172 @@
+{
+  "_meta": {
+    "models": {
+      "tenants": "Each tenant represents a company or organization that uses your applications. Tenants can have parent-child relationships (like a parent company with subsidiaries).",
+      "members": "Members are the users who belong to a tenant. Each member has a role within that tenant."
+    },
+    "relationships": [
+      "A Tenant can have a parent Tenant (creating a hierarchy)",
+      "A Tenant contains many Members (the users who belong to it)",
+      "Each Tenant tracks how many applications it has access to"
+    ]
+  },
+  "tenants": [
+    {
+      "id": "tenant-001",
+      "name": "Meridian Holdings",
+      "description": "Global investment and portfolio management company with diverse holdings across technology, healthcare, and consumer sectors.",
+      "status": "active",
+      "parentId": null,
+      "primaryContact": {
+        "name": "Sarah Chen",
+        "email": "sarah.chen@meridianholdings.com",
+        "phone": "+1 (415) 555-0142"
+      },
+      "memberCount": 24,
+      "applicationCount": 8,
+      "createdAt": "2023-01-15"
+    },
+    {
+      "id": "tenant-002",
+      "name": "Meridian Tech Solutions",
+      "description": "Technology subsidiary focused on enterprise software development and IT consulting services.",
+      "status": "active",
+      "parentId": "tenant-001",
+      "primaryContact": {
+        "name": "Marcus Webb",
+        "email": "m.webb@meridiantech.com",
+        "phone": "+1 (415) 555-0198"
+      },
+      "memberCount": 156,
+      "applicationCount": 12,
+      "createdAt": "2023-02-20"
+    },
+    {
+      "id": "tenant-003",
+      "name": "Meridian Healthcare",
+      "description": "Healthcare services and medical device distribution arm of Meridian Holdings.",
+      "status": "active",
+      "parentId": "tenant-001",
+      "primaryContact": {
+        "name": "Dr. Priya Sharma",
+        "email": "p.sharma@meridianhc.com",
+        "phone": "+1 (415) 555-0234"
+      },
+      "memberCount": 89,
+      "applicationCount": 5,
+      "createdAt": "2023-03-10"
+    },
+    {
+      "id": "tenant-004",
+      "name": "Northwind Traders",
+      "description": "International import/export company specializing in specialty foods and beverages from around the world.",
+      "status": "active",
+      "parentId": null,
+      "primaryContact": {
+        "name": "Erik Lindqvist",
+        "email": "erik@northwindtraders.com",
+        "phone": "+46 8 555 0123"
+      },
+      "memberCount": 45,
+      "applicationCount": 4,
+      "createdAt": "2023-04-05"
+    },
+    {
+      "id": "tenant-005",
+      "name": "Northwind Europe",
+      "description": "European distribution center and regional operations for Northwind Traders.",
+      "status": "active",
+      "parentId": "tenant-004",
+      "primaryContact": {
+        "name": "Anna Müller",
+        "email": "a.muller@northwind-eu.com",
+        "phone": "+49 30 555 0456"
+      },
+      "memberCount": 32,
+      "applicationCount": 3,
+      "createdAt": "2023-06-18"
+    },
+    {
+      "id": "tenant-006",
+      "name": "Northwind Asia Pacific",
+      "description": "",
+      "status": "inactive",
+      "parentId": "tenant-004",
+      "primaryContact": {
+        "name": "Kenji Tanaka",
+        "email": "k.tanaka@northwind-apac.com",
+        "phone": "+81 3 5555 0789"
+      },
+      "memberCount": 0,
+      "applicationCount": 0,
+      "createdAt": "2023-09-01"
+    },
+    {
+      "id": "tenant-007",
+      "name": "Cascade Financial Services",
+      "description": "Regional credit union and financial services provider serving the Pacific Northwest. Offers personal banking, business loans, and investment advisory services to local communities.",
+      "status": "active",
+      "parentId": null,
+      "primaryContact": {
+        "name": "Michael Torres",
+        "email": "mtorres@cascadefs.com",
+        "phone": "+1 (206) 555-0321"
+      },
+      "memberCount": 78,
+      "applicationCount": 6,
+      "createdAt": "2023-05-22"
+    },
+    {
+      "id": "tenant-008",
+      "name": "Lumina Design Co",
+      "description": "Boutique design agency.",
+      "status": "active",
+      "parentId": null,
+      "primaryContact": {
+        "name": "Zoe Park",
+        "email": "zoe@luminadesign.co",
+        "phone": "+1 (512) 555-0567"
+      },
+      "memberCount": 12,
+      "applicationCount": 2,
+      "createdAt": "2024-01-08"
+    }
+  ],
+  "members": [
+    {
+      "id": "user-001",
+      "name": "Sarah Chen",
+      "email": "sarah.chen@meridianholdings.com",
+      "role": "Admin",
+      "joinedAt": "2023-01-15"
+    },
+    {
+      "id": "user-002",
+      "name": "James Morrison",
+      "email": "j.morrison@meridianholdings.com",
+      "role": "Manager",
+      "joinedAt": "2023-01-20"
+    },
+    {
+      "id": "user-003",
+      "name": "Lisa Wang",
+      "email": "l.wang@meridianholdings.com",
+      "role": "Viewer",
+      "joinedAt": "2023-02-05"
+    },
+    {
+      "id": "user-004",
+      "name": "David Kim",
+      "email": "d.kim@meridianholdings.com",
+      "role": "Manager",
+      "joinedAt": "2023-03-12"
+    },
+    {
+      "id": "user-005",
+      "name": "Rachel Foster",
+      "email": "r.foster@meridianholdings.com",
+      "role": "Viewer",
+      "joinedAt": "2023-04-01"
+    }
+  ]
+}
