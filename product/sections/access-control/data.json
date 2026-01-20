@@ -1,0 +1,179 @@
+{
+  "_meta": {
+    "models": {
+      "roles": "A role defines what users can do within applications. Roles can be global (apply everywhere) or tenant-specific (only within one tenant). System roles like Admin and Viewer are built-in and protected.",
+      "applications": "Applications that roles can have permissions for. Each role-application pair has a permission level.",
+      "members": "Users assigned to a role. When a user has a role, they get all the permissions that role grants."
+    },
+    "relationships": [
+      "Each Role has permissions for multiple Applications (the permission matrix)",
+      "Each Role has Members (users assigned to that role)",
+      "Permissions link a Role to an Application with a specific level (none, view, edit, admin)"
+    ]
+  },
+  "applications": [
+    { "id": "app-001", "name": "Sales Dashboard" },
+    { "id": "app-002", "name": "Inventory Manager" },
+    { "id": "app-003", "name": "HR Portal" },
+    { "id": "app-004", "name": "Finance Suite" },
+    { "id": "app-005", "name": "Support Desk" }
+  ],
+  "roles": [
+    {
+      "id": "role-001",
+      "name": "Admin",
+      "description": "Full access to all applications and settings. Can manage users, roles, and tenant configuration.",
+      "scope": "global",
+      "type": "system",
+      "createdAt": "2024-01-01",
+      "permissions": [
+        { "applicationId": "app-001", "level": "admin" },
+        { "applicationId": "app-002", "level": "admin" },
+        { "applicationId": "app-003", "level": "admin" },
+        { "applicationId": "app-004", "level": "admin" },
+        { "applicationId": "app-005", "level": "admin" }
+      ],
+      "members": [
+        { "id": "user-001", "name": "Sarah Chen", "email": "sarah.chen@acme.com", "avatarUrl": null },
+        { "id": "user-002", "name": "Marcus Johnson", "email": "marcus.j@acme.com", "avatarUrl": null }
+      ]
+    },
+    {
+      "id": "role-002",
+      "name": "Member",
+      "description": "Standard access for regular team members. Can view and edit within assigned applications.",
+      "scope": "global",
+      "type": "system",
+      "createdAt": "2024-01-01",
+      "permissions": [
+        { "applicationId": "app-001", "level": "edit" },
+        { "applicationId": "app-002", "level": "edit" },
+        { "applicationId": "app-003", "level": "view" },
+        { "applicationId": "app-004", "level": "none" },
+        { "applicationId": "app-005", "level": "edit" }
+      ],
+      "members": [
+        { "id": "user-003", "name": "Emily Rodriguez", "email": "emily.r@acme.com", "avatarUrl": null },
+        { "id": "user-004", "name": "David Kim", "email": "david.kim@acme.com", "avatarUrl": null },
+        { "id": "user-005", "name": "Lisa Thompson", "email": "lisa.t@acme.com", "avatarUrl": null },
+        { "id": "user-006", "name": "James Wilson", "email": "james.w@acme.com", "avatarUrl": null }
+      ]
+    },
+    {
+      "id": "role-003",
+      "name": "Viewer",
+      "description": "Read-only access. Can view data but cannot make changes.",
+      "scope": "global",
+      "type": "system",
+      "createdAt": "2024-01-01",
+      "permissions": [
+        { "applicationId": "app-001", "level": "view" },
+        { "applicationId": "app-002", "level": "view" },
+        { "applicationId": "app-003", "level": "view" },
+        { "applicationId": "app-004", "level": "view" },
+        { "applicationId": "app-005", "level": "view" }
+      ],
+      "members": [
+        { "id": "user-007", "name": "Rachel Green", "email": "rachel.g@acme.com", "avatarUrl": null }
+      ]
+    },
+    {
+      "id": "role-004",
+      "name": "Sales Manager",
+      "description": "Full access to sales tools with admin rights on the Sales Dashboard. Created for the sales leadership team.",
+      "scope": "global",
+      "type": "custom",
+      "createdAt": "2024-03-15",
+      "permissions": [
+        { "applicationId": "app-001", "level": "admin" },
+        { "applicationId": "app-002", "level": "view" },
+        { "applicationId": "app-003", "level": "none" },
+        { "applicationId": "app-004", "level": "view" },
+        { "applicationId": "app-005", "level": "edit" }
+      ],
+      "members": [
+        { "id": "user-008", "name": "Michael Scott", "email": "michael.s@acme.com", "avatarUrl": null },
+        { "id": "user-009", "name": "Angela Martin", "email": "angela.m@acme.com", "avatarUrl": null }
+      ]
+    },
+    {
+      "id": "role-005",
+      "name": "HR Specialist",
+      "description": "Admin access to HR Portal for managing employee records and onboarding workflows.",
+      "scope": "global",
+      "type": "custom",
+      "createdAt": "2024-04-02",
+      "permissions": [
+        { "applicationId": "app-001", "level": "none" },
+        { "applicationId": "app-002", "level": "none" },
+        { "applicationId": "app-003", "level": "admin" },
+        { "applicationId": "app-004", "level": "view" },
+        { "applicationId": "app-005", "level": "view" }
+      ],
+      "members": [
+        { "id": "user-010", "name": "Toby Flenderson", "email": "toby.f@acme.com", "avatarUrl": null }
+      ]
+    },
+    {
+      "id": "role-006",
+      "name": "Warehouse Lead",
+      "description": "Inventory management role for the West Coast distribution center. Full control over inventory operations.",
+      "scope": "tenant",
+      "tenantId": "tenant-westcoast",
+      "tenantName": "West Coast Operations",
+      "type": "custom",
+      "createdAt": "2024-05-10",
+      "permissions": [
+        { "applicationId": "app-001", "level": "view" },
+        { "applicationId": "app-002", "level": "admin" },
+        { "applicationId": "app-003", "level": "none" },
+        { "applicationId": "app-004", "level": "none" },
+        { "applicationId": "app-005", "level": "none" }
+      ],
+      "members": [
+        { "id": "user-011", "name": "Darryl Philbin", "email": "darryl.p@acme.com", "avatarUrl": null },
+        { "id": "user-012", "name": "Roy Anderson", "email": "roy.a@acme.com", "avatarUrl": null }
+      ]
+    },
+    {
+      "id": "role-007",
+      "name": "Finance Auditor",
+      "description": "Read-only access to financial data for quarterly audits. Temporary role for external auditors.",
+      "scope": "tenant",
+      "tenantId": "tenant-hq",
+      "tenantName": "Corporate HQ",
+      "type": "custom",
+      "createdAt": "2024-06-01",
+      "permissions": [
+        { "applicationId": "app-001", "level": "view" },
+        { "applicationId": "app-002", "level": "view" },
+        { "applicationId": "app-003", "level": "none" },
+        { "applicationId": "app-004", "level": "view" },
+        { "applicationId": "app-005", "level": "none" }
+      ],
+      "members": []
+    },
+    {
+      "id": "role-008",
+      "name": "Support Agent",
+      "description": "Customer support role with full access to the Support Desk and limited visibility into other systems for context.",
+      "scope": "tenant",
+      "tenantId": "tenant-support",
+      "tenantName": "Customer Support Team",
+      "type": "custom",
+      "createdAt": "2024-02-20",
+      "permissions": [
+        { "applicationId": "app-001", "level": "view" },
+        { "applicationId": "app-002", "level": "view" },
+        { "applicationId": "app-003", "level": "none" },
+        { "applicationId": "app-004", "level": "none" },
+        { "applicationId": "app-005", "level": "admin" }
+      ],
+      "members": [
+        { "id": "user-013", "name": "Kelly Kapoor", "email": "kelly.k@acme.com", "avatarUrl": null },
+        { "id": "user-014", "name": "Ryan Howard", "email": "ryan.h@acme.com", "avatarUrl": null },
+        { "id": "user-015", "name": "Erin Hannon", "email": "erin.h@acme.com", "avatarUrl": null }
+      ]
+    }
+  ]
+}
